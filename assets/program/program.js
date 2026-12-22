@@ -101,7 +101,7 @@ function showForm(){
 document.querySelectorAll('a[href="#basvuru"]').forEach(link=>link.addEventListener('click',event=>{
   if(event.button!==0||event.altKey||event.shiftKey||event.metaKey||event.ctrlKey) return;
   event.preventDefault();
-  try { history.replaceState(null,'','#basvuru'); } catch {}
+  // Do not trigger a second Meta PageView on a same-page scroll. Direct #basvuru links still work.
   window.fiveByFiveMeasure?.('cta_click');
   showForm();
 }));
